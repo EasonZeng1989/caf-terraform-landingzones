@@ -16,19 +16,35 @@ This scenario require the following privileges:
 | Active Directory   | None               |
 | Azure subscription | Subscription owner |
 
+## 重要补充说明
+rover login 登录Azure环境
+az login --use-device-code 如果上一个命令不好用时
+az cloud set --name AzureChinaCloud 选择登录Azure China环境
+
+az account list --output table 列出所有订阅
+az account set --subscription <subscription-id> 选择我要使用的订阅
+
+
+
 ## Deployment
 
 ```bash
 rover -lz /tf/caf/caf_launchpad \
   -launchpad \
   -var-folder /tf/caf/caf_launchpad/scenario/100 \
-  -env <name of environment> \
+  -env easonzeng \
   -a plan
 
 rover -lz /tf/caf/caf_launchpad \
   -launchpad \
   -var-folder /tf/caf/caf_launchpad/scenario/100 \
-  -env <name of environment> \
+  -env easonzeng \
+  -a apply
+
+rover -lz /tf/caf/caf_launchpad \
+  -launchpad \
+  -var-folder /tf/caf/caf_launchpad/scenario/100 \
+  -env easonzeng \
   -a destroy
 ```
 
